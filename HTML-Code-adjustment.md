@@ -1,0 +1,293 @@
+HTML is a content type, which gives you wast opportunity to amplify your story.
+
+> For using custom scripts in V1 you may be needed to utilize Fabl Javascript SDK, which can be found [here](https://github.com/FablCo/fabl-js/fabl-javascript-sdk-v122).
+
+Some adjustments are described here:
+* Custom Animations for Stories
+* Custom Styling
+* Custom Video Behavior Support via Fabl V1
+
+***
+## Custom Animations for Stories
+Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
+
+### Animation Block #1:
+```html
+<script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script src="http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"></script>
+<script type="text/javascript">
+    console.log("loadScripts", loadScripts);
+    loadScripts([
+        "http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js",
+        "http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"
+     ], function() {
+        $('.animated-image').each(function (i, element) {
+            var watcher = scrollMonitor.create(element, -400);
+            watcher.enterViewport(function () {
+                $(element).addClass('animated-visible');
+            });
+            watcher.exitViewport(function() {
+                $(element).removeClass('animated-visible');
+            });
+        })
+      });
+</script>
+```
+
+### Animation block #2:
+```html
+<p>Image slides from left side</p>
+<center>
+<img class="animated-image animation-slide-left" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
+</center>
+
+<style>
+.animation-slide-left {
+  height: 400px;
+}
+.animation-slide-left {
+  margin-left: -1000px;
+  opacity: 0;
+  transition: margin-left 1s ease, opacity 1s ease;
+}
+.animation-slide-left.animated-visible {
+  margin-left: 0;
+  opacity: 1;
+}
+</style>
+```
+
+### Animation Block #3:
+```html
+<p>Image fades in</p>
+<center>
+<img class="animated-image animation-fade-in" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
+</center>
+
+<style>
+.animation-fade-in {
+  height: 400px;
+}
+.animation-fade-in {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.animation-fade-in.animated-visible {
+  opacity: 1;
+}
+</style>
+```
+
+### Animation Block #4:
+```html
+<p>Image bounces in</p>
+<center>
+<img class="animated-image animation-bounce" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
+</center>
+
+<style>
+.animation-bounce {
+  height: 400px;
+}
+.animation-bounce {
+  opacity: 0.2;
+  transform: scale(0.5, 0.5);
+  transition: transform 0.4s cubic-bezier(.91,.8,.54,1.39), opacity 0.4s ease;
+}
+.animation-bounce.animated-visible {
+  opacity: 1;
+  transform: scale(1, 1);
+}
+</style>
+```
+
+### Animation Block #5:
+```html
+<style>
+* {
+	padding: 0;
+	margin: 0;
+}
+
+.cbs-container {
+	position: relative;
+	width: 100%;
+	height: auto;
+	margin: 0 auto;
+	max-width: 1654px;
+}
+
+#infographic {
+	position: absolute;
+	width: 100%;
+	height: auto;
+	top: 10px;
+	left: 50%;
+	margin-left: -50%;
+}
+
+.FirstAnimation {
+	position: relative;
+	margin: 0 auto;
+	width: 100%;
+	height: auto;
+	max-width: 1654px;
+	z-index: 1;
+}
+
+#anim1 {
+	position: relative;
+	margin: 0 auto;
+	width: 100%;
+	z-index: 1;
+}
+</style>
+
+	<div class="cbs-container">
+		<div class="FirstAnimation">
+			<img id="anim1" src="https://rev.cbsi.com/Ads/29975529/36736/20170123/Hyperconverged-Infrastructure-Infographic_FR_1.jpg" />
+		</div>
+	</div>
+	<script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+	<script src="http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"></script>
+
+	<script type="text/javascript">
+
+	console.log("loadScripts", loadScripts);
+
+	loadScripts([
+        "http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js",
+        "http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"
+     ], function() {
+
+     	$('#anim1').each(function (i, element) {
+
+			var watcher = scrollMonitor.create(element, -400);
+
+			watcher.enterViewport(function () {
+				$(element).attr('src', 'https://rev.cbsi.com/Ads/29975529/36736/20170123/Hyperconverged-Infrastructure-Infographic.gif');
+			});
+		})  
+      });
+	</script>
+```
+
+***
+
+## Custom Styling
+### Custom Padding for Fabl Stories
+For customization of your elements with paddings in common cases next code snippet can be utilized within HTML block:
+
+#### Padding Block 1
+```html
+<style>
+    .story-content .story-node.story-node-ELEMENT {
+            padding-top: VALUE !important;
+            padding-bottom: VALUE !important;
+    }
+</style>
+```
+Where `Element` is a content type you want to affect on.
+> _**Note:**_ in this case each `ELEMENT` in story will be affected by these styles.
+
+If you need to affect particular `ELEMENT`  then add `:nth-child(n)` expression after `ELEMENT`, with `n` changed by ordinal number of Element in the story:
+
+#### Padding Block 2
+``` html
+<style>
+    .story-content .story-node.story-node-ELEMENT:nth-child(n) {
+               // your code ...
+    }
+</style>
+```
+
+This example of code snippet is provided for general use.
+In particular situations, please, contact our developers team.
+
+***
+## Custom Video Behavior Support via Fabl V1
+
+Below are a few custom HTML blocks that are written to support looped video / overlaid text on video / etc.
+
+Hopefully, one of these will get you closer to what you're trying to achieve until V2 is launched. 
+
+See this Video Example story to check-out the various custom video treatments along the lines of what you are probably trying to do, then below is the corresponding code we've written: http://www.fabl.co/video-example/
+
+Here are the corresponding custom HTML blocks that you are more than welcome to use/customize:
+
+### Video Block 1:
+```html
+<link href='http://fonts.googleapis.com/css?family=Nobile:700,400' rel='stylesheet' type='text/css'>
+
+<link href='http://fonts.googleapis.com/css?family=Gafata|Open+Sans:300' rel='stylesheet' type='text/css'>
+
+<div class="video-container">
+	   <video autoplay loop muted>
+		     <source src="http://www.icutpeople.com/wp-content/themes/icutpeople/assets/video/waynesworld.mp4" type="video/mp4">
+		     Your browser does not support the video tag.
+	   </video>
+     <div class="overlay-desc">
+<h2> for </h2>        
+<h1>Taj </h1> 
+<h2> Example 1</h2>
+     </div>
+	</div>
+```
+
+### Video Block 2:
+```html
+<style>
+body {
+  background: #333;
+}
+.video-container {
+  position: relative;
+}
+video {
+  height: auto;
+  vertical-align: middle;
+  width: 100%;
+}
+.overlay-desc {
+  background: rgba(0,0,0,0);
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h1 {
+  color: white;
+  font-family: 'Nobile', sans-serif;
+  font-size: 9vw;
+  text-align: center;
+}
+
+main {
+  margin: 0 auto;
+  width: 80%;
+}
+
+p {
+  color: white;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7rem;
+}
+</style>
+```
+### Video Block 3:
+```html
+<video poster="https://s3-us-west-2.amazonaws.com/s.cdpn.io/4273/polina.jpg" id="bgvid" playsinline autoplay muted loop>
+  <!-- WCAG general accessibility recommendation is that media such as background video play through only once. Loop turned on for the purposes of illustration; if removed, the end of the video will fade in the same way created by pressing the "Pause" button  -->
+<source src="http://thenewcode.com/assets/videos/polina.webm" type="video/webm">
+<source src="http://thenewcode.com/assets/videos/polina.mp4" type="video/mp4">
+</video>
+	   </video>
+     <div class="overlay-desc">
+<h2> for </h2>       
+        <h1>Taj </h1> 
+<h2> Example 2</h2>
+     </div>
+	</div>
+```
