@@ -177,13 +177,13 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
 
 ## Custom Styling
 ### Custom Padding for Fabl Stories
-As an example of story with customizable elements please observe: 
+As an example of story with customizable elements please observe: https://www.fabl.co/padding-example/
 For customization of your elements with paddings in common cases next code snippet can be utilized within HTML block:
 
 #### Padding Block 1
 ```html
 <style>
-    .story-content .story-node.story-node-text {
+    .custom-element {
         padding-top: 10em !important;
         padding-left: 35em !important;
         font-style: italic;
@@ -192,18 +192,16 @@ For customization of your elements with paddings in common cases next code snipp
     }
 </style>
 ```
-Where `text` is a content type you want to affect on.
-> _**Note:**_ in this case each `text` in story will be affected by these styles.
-
-If you need to affect particular `ELEMENT`  then add `:nth-child(n)` expression after `ELEMENT`, with `n` changed by ordinal number of Element in the story:
+Where `custom-element` is a content type you want to affect on.
+> _**Note:**_ in this case each `custom-element` in story will be affected by these styles.
 
 #### Padding Block 2
 ``` html
-<style>
-    .story-content .story-node.story-node-ELEMENT:nth-child(n) {
-        // your code ...
-    }
-</style>
+<div class="custom-element">
+"Not everything that can be counted counts, and not everything that counts can be counted."
+
+Albert Einstein (1879-1955)
+</div>
 ```
 
 This example of code snippet is provided for general use.
