@@ -1,4 +1,4 @@
-HTML is a content type, which gives you wast opportunity to amplify your story.
+HTML is a content type, which gives you wide opportunity to amplify your story.
 
 > For using custom scripts in V1 you may be needed to utilize Fabl Javascript SDK, which can be found [here](https://github.com/FablCo/fabl-js/fabl-javascript-sdk-v122).
 
