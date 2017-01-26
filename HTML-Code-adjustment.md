@@ -79,7 +79,8 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     }
 </style>
 ```
- ### Animation Block #4: ```html
+### Animation Block #4:
+```html
 <p>Image bounces in</p>
 <center>
     <img class="animated-image animation-bounce" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
@@ -102,7 +103,6 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     }
 </style>
 ```
-
 ### Animation Block #5:
 ```html
 <style>
