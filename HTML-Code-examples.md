@@ -9,7 +9,7 @@ Some adjustments are described as follows:
 
 ***
 ## Custom Animations for Stories
-For instance, a story containing animated content block you may find here: http://www.fabl.co/animation-exmaples/.
+For instance, a story containing animated content block you may find here: http://www.fabl.co/animated-examples/.
 
 ### Script snippet:
 > _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for any or all of the following Animation blocks together, which allow additional libraries and third party scripts to run.
