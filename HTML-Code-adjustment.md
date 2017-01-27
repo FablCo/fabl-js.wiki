@@ -2,16 +2,18 @@ HTML is a content type, which gives you wide opportunity to amplify your story.
 
 > For using custom scripts in V1 you may be needed to utilize Fabl Javascript SDK, which can be found [here](https://github.com/FablCo/fabl-js#script-loader).
 
-Some adjustments are described here:
+Some adjustments are described as follows:
 * [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-animations-for-stories)
 * [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-styling)
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-video-behavior-support-via-fabl-v1)
 
 ***
 ## Custom Animations for Stories
-Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
+For instance, a story containing animated content block you may find here: http://www.fabl.co/animation-exmaples/.
 
-### Animation Block #1:
+### Script snippet:
+> _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for any or all of the following Animation blocks together, which allow additional libraries and third party scripts to run.
+
 ```html
 <script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
 <script src="http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"></script>
@@ -33,7 +35,7 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     });
 </script>
 ```
-### Animation block #2:
+### Animation Block #1:
 ```html
 <p>Image slides from left side</p>
 <center>
@@ -57,7 +59,7 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     }
 </style>
 ```
-### Animation Block #3:
+### Animation Block #2:
 ```html
 <p>Image fades in</p>
 <center>
@@ -79,7 +81,7 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     }
 </style>
 ```
-### Animation Block #4:
+### Animation Block #3:
 ```html
 <p>Image bounces in</p>
 <center>
@@ -103,7 +105,7 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
     }
 </style>
 ```
-### Animation Block #5:
+### Animation Block #4:
 ```html
 <style>
     * {
@@ -177,10 +179,13 @@ Animated Content Block [Example Story](http://www.fabl.co/animation-exmaples/).
 
 ## Custom Styling
 ### Custom Padding for Fabl Stories
-As an example of story with customizable elements please observe: https://www.fabl.co/padding-example/
+As an example of story with customizable elements, please, see: https://www.fabl.co/padding-example/
+
 For customization of your elements with paddings in common cases next code snippet can be utilized within HTML block:
 
-#### Padding Block 1
+#### Style Block:
+> _**Note:**_ This block will allow you to customize padding gaps. `Custom-element` is a content type you want to affect on. Each `custom-element` in story will be affected by these styles.
+
 ```html
 <style>
     .custom-element {
@@ -192,15 +197,12 @@ For customization of your elements with paddings in common cases next code snipp
     }
 </style>
 ```
-Where `custom-element` is a content type you want to affect on.
-> _**Note:**_ in this case each `custom-element` in story will be affected by these styles.
-
-#### Padding Block 2
-``` html
+#### Padding Block 1:
+```javascript
 <div class="custom-element">
-"Not everything that can be counted counts, and not everything that counts can be counted."
 
-Albert Einstein (1879-1955)
+    // your code snippet...
+
 </div>
 ```
 
@@ -216,7 +218,10 @@ See this Video Example story to check-out the various custom video treatments al
 
 Here are the corresponding custom HTML blocks that you are more than welcome to use/customize:
 
-### Video Block 1 (styles):
+### Style Block:
+
+> _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for any or all of the following Video blocks together, which allow to fashion your video elements.
+
 ```html
 <style>
     body {
@@ -265,7 +270,8 @@ Here are the corresponding custom HTML blocks that you are more than welcome to 
     }
 </style>
 ```
-### Video Block 2:
+
+### Video Block #1:
 ```html
 <link href='http://fonts.googleapis.com/css?family=Nobile:700,400' rel='stylesheet' type='text/css'>
 
@@ -281,7 +287,8 @@ Here are the corresponding custom HTML blocks that you are more than welcome to 
     </div>
 </div>
 ```
-### Video Block 3:
+
+### Video Block #2:
 ```html
 <video poster="https://s3-us-west-2.amazonaws.com/s.cdpn.io/4273/polina.jpg" id="bgvid" playsinline autoplay muted loop>
   <!-- WCAG general accessibility recommendation is that media such as background video play through only once. Loop turned on for the purposes of illustration; if removed, the end of the video will fade in the same way created by pressing the "Pause" button  -->
