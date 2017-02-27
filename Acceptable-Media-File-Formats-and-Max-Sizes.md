@@ -10,7 +10,7 @@ MID format will not proceed by Zencoder.
 
 Others are not yet supported.
 
-_**Note:** If extension you need does not mentioned in the scope, please, do not hesitate to contact FABL developers team._
+_**Note:** If extension you need is not mentioned in the scope, please, do not hesitate to contact FABL developers team._
 
 ### Video files
 Acceptable formats for Video are:
@@ -24,12 +24,12 @@ Acceptable formats for Video are:
 - MOV;
 - WebM.
 
-_**Note:** If extension you need does not mentioned in the scope, please, do not hesitate to contact FABL developers team._
+_**Note:** If extension you need is not mentioned in the scope, please, do not hesitate to contact FABL developers team._
 
 ### Image files
 Currently FABL support and maintain huge range of image formats.
 
-_**Note:** If extension you need does not support, please, do not hesitate to contact FABL developers team._
+_**Note:** If extension you need is not supported, please, do not hesitate to contact FABL developers team._
 
 ## Max Size of files
 Max size of uploaded media is restricted up to 1Gb.
