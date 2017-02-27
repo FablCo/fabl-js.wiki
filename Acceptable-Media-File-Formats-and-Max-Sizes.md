@@ -3,6 +3,7 @@
 Acceptable formats(extensions) for Audio files should be considered the next: 
 - MP3;
 - Flac;
+- OGG;
 - WAV.
 
 MID format will not proceed by Zencoder.
