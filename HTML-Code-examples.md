@@ -6,7 +6,7 @@ Some adjustments are described as follows:
 * [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-animations-for-stories)
 * [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-styling)
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-video-behavior-support-via-fabl-v1)
-* [Custom styled auto-scroll button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-&ldquo;UP-Arrow&rdquo;)
+* [Custom styled auto-scroll button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
 
 ***
 ## Custom Animations for Stories
