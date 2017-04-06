@@ -6,6 +6,7 @@ Some adjustments are described as follows:
 * [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-animations-for-stories)
 * [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-styling)
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-video-behavior-support-via-fabl-v1)
+* [Custom styled auto-scroll button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-&ldquo;UP-Arrow&rdquo;)
 
 ***
 ## Custom Animations for Stories
@@ -207,7 +208,9 @@ For customization of your elements with paddings in common cases next code snipp
 ```
 
 This example of code snippet is provided for general use.
+
 ***
+
 ## Custom Video Behavior Support via Fabl V1
 
 Below are a few custom HTML blocks that are written to support looped video / overlaid text on video / etc.
@@ -300,4 +303,75 @@ Here are the corresponding custom HTML blocks that you are more than welcome to 
     <h2> Example 2</h2>
 </div>
 </div>
+```
+***
+
+## Custom styled auto-scroll button "UP Arrow"
+
+This element, since been added to the story, allows to auto scroll from the bottom of the page to the top. Please, note, that in `<img src=...>` tag you can paste any image URL you need. 
+
+### Style Block:
+
+> _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for the following HTML block, which allow to fashion your "Arrow" element.
+
+```html
+<style type="text/css">
+  .backtotop_button_wrap {
+    width: 100%;
+    background: white;
+    height: auto;
+  }
+
+  #toTop {
+    display: none;
+    position: fixed;
+    cursor: pointer;
+    z-index: 9999;
+    right: 15px;
+    bottom: 15px;
+    height: auto;
+    float: right;
+    padding: 10px;
+    bottom: 20px;
+}
+</style>
+```
+
+### "UP Arrow" Block:
+
+```html
+<div id="toTop">
+  <img src="https://d3ab9omd0xmpv4.cloudfront.net/attachments/media/7583/processed/up-arrow-black.large.png" height="50">
+</div>
+
+<script type="text/javascript">
+(function() {
+  var jqUrl = "https://code.jquery.com/jquery-1.12.4.min.js";
+
+  loadScripts(jqUrl, function(){
+     $(window).scroll(function() {
+      if ($(this).scrollTop()) {
+        $("#toTop").fadeIn();
+      } else {
+        $("#toTop").fadeOut();
+      }
+      if ($(window).scrollTop() + $(window).height() < $(document).height() - $("#footer").height()) {
+        $('#toTop').css("position", "fixed"); //resetting it
+        $('#toTop').css("bottom", "10"); //resetting it
+      }
+      if ($(window).scrollTop() + $(window).height() > $(document).height() - $("#footer").height()) {
+        $('#toTop').css("position", "relative"); // make it related
+        $('#toTop').css("bottom", "60px"); // 60 px, height of #toTop
+      }
+    });
+
+    $("#toTop").click(function() {
+      $("html, body").animate({
+        scrollTop: 0
+      }, 500);
+    });
+
+  });
+})();
+</script>
 ```
