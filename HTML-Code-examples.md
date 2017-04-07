@@ -6,7 +6,8 @@ Some adjustments are described as follows:
 * [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-animations-for-stories)
 * [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-styling)
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-video-behavior-support-via-fabl-v1)
-* [Custom styled auto-scroll button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
+* [Custom Styled Auto-scroll Button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
+* [Custom Styled Pop-up with Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-pop-up-with-form)
 
 ***
 ## Custom Animations for Stories
@@ -306,7 +307,7 @@ Here are the corresponding custom HTML blocks that you are more than welcome to 
 ```
 ***
 
-## Custom styled auto-scroll button "UP Arrow"
+## Custom Styled Auto-scroll Button "UP Arrow"
 
 This element, since been added to the story, allows to auto scroll from the bottom of the page to the top. Please, note, that in `<img src=...>` tag you can paste any image URL you need. 
 
@@ -372,6 +373,299 @@ This element, since been added to the story, allows to auto scroll from the bott
     });
 
   });
+})();
+</script>
+```
+
+***
+
+## Custom Styled Pop-up with Form
+Below you will find a HTML snippet, which will provide a Hubspot form for you. You need to know _portalId_, _formId_ and URL of Hubspot form.
+
+### Style Block
+```html
+<style>
+#exampleModal .modal-header .close {
+    z-index: 5000 !important;
+    font-size: 1.5rem;
+    line-height: 1.42857143;
+}
+#exampleModal .modal-body {
+    padding: 6% 9%;
+    padding-top: 2%;
+}
+
+
+  /* All HubSpot Forms
+    ========================================================================== */
+
+  /* Form Field (selector for form field wrapper) */
+  .hs-form .hs-form-field {}
+
+  /* Descriptions (targets class applied to Help Text divs) */
+  .hs-form .hs-field-desc {}
+
+  /* Labels (selects field labels and error messages) */
+  .hs-form label {}
+  .hs-form .hs-form-field > label {
+    height: 2.5rem;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    padding-top: 0.3em;
+    min-height: 2.5rem;
+    float: none!important;
+    width: 100%!important;
+    line-height: 2.5rem!important;
+  }
+
+  /* Inputs (selectors for all inputs)  */
+  .hs-form input[type="text"],
+  .hs-form input[type="password"], 
+  .hs-form input[type="datetime"], 
+  .hs-form input[type="datetime-local"], 
+  .hs-form input[type="date"], 
+  .hs-form input[type="month"], 
+  .hs-form input[type="time"], 
+  .hs-form input[type="week"], 
+  .hs-form input[type="number"], 
+  .hs-form input[type="email"], 
+  .hs-form input[type="url"], 
+  .hs-form input[type="search"], 
+  .hs-form input[type="tel"], 
+  .hs-form input[type="color"],
+  .hs-form input[type="file"],
+  .hs-form textarea,
+  .hs-form select {
+    display: block;
+    background: rgba(0,0,0,.05);
+    border-radius: 4px;
+    border: 1px solid rgb(204, 204, 204);
+    height: 2.5rem;
+    padding: .5rem 1rem;
+    line-height: 1.5;
+    color: inherit;
+    margin: .5em 0;
+    font-size: 15px;
+    width: 100%;
+  }
+
+  /* Inputs in focus (selectors for all inputs when clicked)  */
+  .hs-form input[type="text"]:focus,
+  .hs-form input[type="password"]:focus, 
+  .hs-form input[type="datetime"]:focus, 
+  .hs-form input[type="datetime-local"]:focus, 
+  .hs-form input[type="date"]:focus, 
+  .hs-form input[type="month"]:focus, 
+  .hs-form input[type="time"]:focus, 
+  .hs-form input[type="week"]:focus, 
+  .hs-form input[type="number"]:focus, 
+  .hs-form input[type="email"]:focus, 
+  .hs-form input[type="url"]:focus, 
+  .hs-form input[type="search"]:focus, 
+  .hs-form input[type="tel"]:focus, 
+  .hs-form input[type="color"]:focus,
+  .hs-form input[type="file"]:focus,
+  .hs-form textarea:focus,
+  .hs-form select:focus {
+    border-color: #34b876;
+    outline: 0;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(52,184,118,.6);
+  }
+
+  .hs-form-required {
+    color: red !important; display: inline; float: none; font-weight: bold; margin: 0 3px;
+  }
+  /* Multi-line inputs (selectors to target multi-line fields */
+  .hs-form textarea {}
+  .hs-form textarea:focus {}
+
+  /* Dropdowns (selectors for dropdowns) */
+  .hs-form select {}
+  .hs-form select:focus {}
+
+
+  .hs-form-field.smart-field ul.inputs-list {
+    list-style: none;
+    padding: 0 10px;
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  /* Multi-select (selectors for multi-select fields) */
+  .hs-form form.hs-form .hs-form-field ul.inputs-list {}
+
+  .hs-form form.hs-form .hs-form-field ul.inputs-list li input {}
+  .hs-form input[type="radio"] {}
+  .hs-form input[type="checkbox"] {
+    line-height: 17px;
+    display: block;
+    float: left;
+    margin: 2px 4px;
+  }
+
+  /* Required (selectors for fields, when they do not pass validation) */
+  .hs-form input:focus:required:invalid, 
+  .hs-form textarea:focus:required:invalid, 
+  .hs-form select:focus:required:invalid {}
+
+  .hs-form input:focus:required:invalid:focus, 
+  .hs-form textarea:focus:required:invalid:focus, 
+  .hs-form select:focus:required:invalid:focus {}
+
+  /* Error message (selector for validation messages) */
+  .hs-form .hs-error-msgs {
+    list-style: none;
+    padding: 0;
+    font-size: 15px;
+    color: #d9534f;
+  }
+
+  .hs-form .hs-error-msgs label{
+    font-weight: normal;
+  }
+
+  /* Placeholder Text (styles the placeholder attribute text) */
+  ::-webkit-input-placeholder { /* Webkit Browsers */}
+  :-moz-placeholder { /* Firefox 18- */}
+  ::-moz-placeholder { /* Firefox 19+ */}
+  :-ms-input-placeholder { /* IE10 */}
+
+  /* Multi Column Form (selectors for fieldsets and field wrappers) 
+    ========================================================================== */
+
+  .hs-form .hs-form fieldset.form-columns-1 {}
+  .hs-form .hs-form fieldset.form-columns-1 .hs-form-field {}
+
+  .hs-form .hs-form fieldset.form-columns-2 {}
+  .hs-form .hs-form fieldset.form-columns-2 .hs-form-field {}
+
+  .hs-form .hs-form fieldset.form-columns-3 {}
+  .hs-form .hs-form fieldset.form-columns-3 .hs-form-field {}
+
+  /* Submit buttons (selectors for all non-CTA buttons) 
+    ========================================================================== */
+
+  body .hs-button.primary,
+  body input[type="submit"],
+  body input[type="button"] {
+    outline: none;
+    padding: .5rem 3rem;
+    background-color: #34b876;
+    color: #fff;
+    border-color: #278857;
+    min-height: 3.25rem;
+    text-transform: uppercase;
+    font-size: 14.5px;
+    line-height: 2.25;
+    display: inline-block;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    background-image: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    border-radius: 4px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  body .hs-button.primary:hover,
+  body input[type="submit"]:hover,
+  body input[type="button"]:hover {
+    text-decoration: none;
+    -webkit-appearance: button;
+    background-color: #50b583;
+    border-color: #389265;
+    color: #fff;
+  }
+
+  body .hs-button.primary:focus,
+  body input[type="submit"]:focus,
+  body input[type="button"]:focus {}
+
+  .hs_submit {
+    text-align: center;
+  }
+</style>
+```
+
+### Pop-up HTML Block
+```html
+<div id="exampleModalContainer">
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="exampleModalLabel">Lead Generation Form</h4>
+            </div>
+            <div class="modal-body">
+                <div class="hs-form" id="hsForm"></div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="basic-waypoint"></div>
+
+<script type="text/javascript">
+(function() {
+
+    var jqUrl = "https://code.jquery.com/jquery-1.12.4.min.js";
+    var jqCookiesUrl = "https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js";
+    var bsUrl = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js";
+    var wpUrl = "https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js";
+    var formUrl = "https://js.hsforms.net/forms/v2.js";
+    var isAlreadyShowForm = false;
+
+    loadScripts(jqUrl, function(){
+        loadScripts([bsUrl, jqCookiesUrl, wpUrl, formUrl], function() {
+            console.log("Load Scripts!");
+        
+            var $container = $("#exampleModalContainer");
+            var htmlModal = $container.html();
+            $container.empty();
+            $('#exampleModal').remove(); // handle preview
+            $(document.body).append(htmlModal);
+            var $modal = $('#exampleModal');
+            $modal.on('show.bs.modal', function (event) {
+                console.log("Init form")
+                hbspt.forms.create({
+                    portalId: '2263349',
+                    formId: '8a125a36-60aa-404c-8a41-3066071b7e84',
+                    target: '#hsForm',
+                    cssClass: 'hs-form',
+                    css: '',
+                    onFormReady: function(f) {
+                      console.log("trigger onFormReady:", f);
+                      isAlreadyShowForm = true;
+                    }, onFormSubmit: function(f){
+                      console.log("trigger onFormSubmit:", f);
+                      $.cookie("formSubmitted", "true", { expires: 7, path: '/' });
+                      $modal.modal('hide');
+                    }
+                });
+            });
+            
+            var waypoint = new Waypoint({
+              element: document.getElementById('basic-waypoint'),
+              handler: function() {
+                console.log("Pass Waypoint!");        
+                var isAlreadySubmitForm = !!$.cookie("formSubmitted");
+                if(!(isAlreadyShowForm || isAlreadySubmitForm)) {
+                    $modal.modal({ show: true, keyboard: false, backdrop: false });
+                }
+
+              }
+            })
+
+        });
+    });
 })();
 </script>
 ```
