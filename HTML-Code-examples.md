@@ -8,6 +8,7 @@ Some adjustments are described as follows:
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-video-behavior-support-via-fabl-v1)
 * [Custom Styled Auto-scroll Button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
 * [Custom Styled Pop-up with Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-pop-up-with-form)
+* [Custom Banner with Video](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-banner-with-video)
 
 ***
 ## Custom Animations for Stories
@@ -669,3 +670,18 @@ Below you will find a HTML snippet, which will provide a Hubspot form for you. Y
 })();
 </script>
 ```
+
+***
+
+## Custom Banner with Video
+You may want to have custom branding video presentation on the first place of your story.
+Well, it's not rocket science.
+
+1. First of all, you have to upload a media file of your presentation. Then you should provide a text block with your message.
+
+2. Secondly, open Text options, and in "Style" tab choose "Background Video". After adding presentation as background of your Text block go to the next point.
+
+3. Open Story Settings, and in first tab choose "Suppress Banner" check box.
+
+Here it is! You can review result of your work through "Preview". 
+Don`t forget to customize your story as you wish!
