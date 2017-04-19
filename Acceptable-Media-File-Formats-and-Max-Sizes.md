@@ -27,7 +27,11 @@ Acceptable formats for Video are:
 _**Note:** If extension you need is not mentioned in the scope, please, do not hesitate to contact FABL developers team._
 
 ### Image files
-Currently FABL support and maintain huge range of image formats.
+Currently FABL support and maintain huge range of image formats. The process of maintaining includes converting in JPEG almost every image you will upload.
+
+Exceptions are:
+* PNG - it is processed without converting;
+* SVG, GIF - this formats need to be included in the Code element as _`src`_ attribute of `<img>` tag
 
 _**Note:** If extension you need is not supported, please, do not hesitate to contact FABL developers team._
 
