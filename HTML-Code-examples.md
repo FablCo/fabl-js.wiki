@@ -1,4 +1,4 @@
-HTML is a content type, which gives you wide opportunity to amplify your story.
+Code is a content type, which gives you wide opportunity to amplify your story.
 
 > For using custom scripts in V1 you may be needed to utilize Fabl Javascript SDK, which can be found [here](https://github.com/FablCo/fabl-js#script-loader).
 
@@ -9,6 +9,7 @@ Some adjustments are described as follows:
 * [Custom Styled Auto-scroll Button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
 * [Custom Styled Pop-up with Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-pop-up-with-form)
 * [Custom Banner with Video](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-banner-with-video)
+* [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
 
 ***
 ## Custom Animations for Stories
@@ -685,3 +686,77 @@ Well, it's not rocket science.
 
 Here it is! You can review result of your work through "Preview". 
 Don`t forget to customize your story as you wish!
+
+***
+
+## SalesForce Form
+### Style Block
+```html
+<style>
+  #sf-form label {
+    margin-top: 1.0em;
+    margin-bottom: 0em;
+    margin-left: 0em;
+    margin-right: 0em;
+    font-size: 15px;
+    clear: both;
+
+  }
+  
+  #sf-form input {
+    display:block;
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    border-radius: 4px;
+    background: rgba(0,0,0,.05);
+    border: 1px solid rgb(204, 204, 204);
+    height: 2.5rem;
+    padding: .5rem 1rem;
+    line-height: 1.5;
+    color: inherit;
+    margin: .5em 0;
+    font-size: 15px;
+  }
+  
+  #sf-form input[type="submit"] {
+    margin: 0.5em auto;
+    margin-top: 1em;
+    background-color: #34b876;
+    color: #fff;
+    border-radius: 4px;
+    border:1px solid #34b876;
+    text-transform: uppercase;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    width: 20%;
+    line-height: 2.25;
+    min-height: 3.25rem;
+    outline: none;
+  }
+</style>
+```
+
+### Form snippet
+Please, pay attention on first `input` with `name="oid"` attribute. This field will be used to send collected data precisely to your Salesforce account.
+```html
+<div id="sf-form">
+    <form action="https://www.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+        <input type=hidden name="oid" value="XXXXXXXXXXXX">
+        <input type=hidden name="retURL" value="http://stories.fabl.co">
+        <label for="first_name">First Name</label>
+        <input id="first_name" maxlength="40" name="first_name" size="20" type="text" />
+        <label for="last_name">Last Name</label>
+        <input id="last_name" maxlength="80" name="last_name" size="20" type="text" />
+        <label for="email">Email</label>
+        <input id="email" maxlength="80" name="email" size="20" type="text" />
+        <label for="company">Company</label>
+        <input id="company" maxlength="40" name="company" size="20" type="text" />
+        <label for="city">City</label>
+        <input id="city" maxlength="40" name="city" size="20" type="text" />
+        <label for="URL">Website</label>
+        <input id="URL" maxlength="80" name="URL" size="20" type="text" />
+        <input type="submit" name="submit">
+    </form>
+</div>
