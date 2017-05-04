@@ -10,6 +10,7 @@ Some adjustments are described as follows:
 * [Custom Styled Pop-up with Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-pop-up-with-form)
 * [Custom Banner with Video](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-banner-with-video)
 * [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
+* [Story Progress Bar](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#story-progress-bar)
 
 ***
 ## Custom Animations for Stories
@@ -384,7 +385,7 @@ This element, since been added to the story, allows to auto scroll from the bott
 ## Custom Styled Pop-up with Form
 Below you will find a HTML snippet, which will provide a Hubspot form for you. You need to know _portalId_, _formId_ and URL of Hubspot form.
 
-### Style Block
+### Style Block:
 ```html
 <style>
 #exampleModal .modal-header .close {
@@ -596,7 +597,7 @@ Below you will find a HTML snippet, which will provide a Hubspot form for you. Y
 </style>
 ```
 
-### Pop-up HTML Block
+### Pop-up HTML Block:
 ```html
 <div id="exampleModalContainer">
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
@@ -690,7 +691,7 @@ Don`t forget to customize your story as you wish!
 ***
 
 ## SalesForce Form
-### Style Block
+### Style Block:
 ```html
 <style>
   #sf-form label {
@@ -738,7 +739,7 @@ Don`t forget to customize your story as you wish!
 </style>
 ```
 
-### Form snippet
+### Form snippet:
 Please, pay attention on first `input` with `name="oid"` attribute. This field will be used to send collected data precisely to your Salesforce account.
 ```html
 <div id="sf-form">
@@ -760,3 +761,107 @@ Please, pay attention on first `input` with `name="oid"` attribute. This field w
         <input type="submit" name="submit">
     </form>
 </div>
+```
+
+***
+
+## Story Progress Bar
+Code snippet below will provide a simple indicator which will tell how much of story have been viewed.
+
+### Style Block:
+``` html
+<style>
+#myProgress {
+    transition: transform 0.5s cubic-bezier(0.14, 0.52, 0.4, 0.78);
+    top: 60px;
+    left: 0px;
+    /*transform: translate3d(-39.35%, 0px, 0px);*/
+    width: 100%;
+    height: 10px;
+    position: fixed;
+  
+}
+#myBar {
+    width: 0px;
+    line-height: 0.6em;
+    margin-top: -1px;
+}
+#greenLine {
+    /*position: fixed;*/
+    display: inline-block;
+    z-index: 1000;
+    width: 100%;
+    height: 11px;
+    background-color: green;
+    transition: transform 5s cubic-bezier(.14,.52,.4,.78);
+}
+#scrolledPerc {
+    display: inline-block;
+    position: relative;
+    float: right;
+    /*margin-top: -1px;*/
+    width: 50px;
+    height: 31px;
+    background-color: darkgrey;
+    color: white;
+    text-align: center;
+    line-height: 2.0em;
+    font-size: 14.5px;
+    font-family: proxima-nova,Proxima Nova,Helvetica Neue,Helvetica,Arial,sans-serif;
+    border-radius: 3px;
+}
+</style>
+```
+
+### Indicator Code snippet:
+```javascript
+<script>
+function progress() {
+
+    var scHeight = window.innerHeight;
+    var scWidth = document.getElementById("content").offsetWidth;
+    var elem = document.getElementById("myBar");
+    var scrolled;
+    var h = document.getElementById("content").offsetHeight;
+    var aspect;
+    
+    var random = 5; 
+    console.log('function in process');
+
+      window.onscroll = bar;
+
+    function bar() {
+        scrolled = window.pageYOffset || document.documentElement.scrollTop;
+        aspect = ((scrolled*scWidth)/(h-scHeight));
+        
+            elem.style.width = aspect + 'px';
+          
+            var per = Math.floor(aspect*100/scWidth);
+            
+            console.log("per = " + per);
+            console.log("aspect = " + aspect);
+            console.log("scWidth = " + scWidth);
+            console.log("scHeight = " + scHeight);
+            console.log("scrolled = " + scrolled);
+            console.log("h = " + h);
+            
+            if (per <= 3) {
+                document.getElementById("scrolledPerc").style.width = 0 + "px";
+                document.getElementById("scrolledPerc").innerHTML = "";
+            } else if ((4 <= per) && (per <= 100)) {
+                document.getElementById("scrolledPerc").style.width = 50 + "px";
+                document.getElementById("scrolledPerc").innerHTML = per + "%";
+            } else if (per > 100) per = 100;
+    }
+};
+
+progress();
+</script>
+
+<div id="myProgress">
+  <div id="myBar">
+    <div id="greenLine"></div>
+    <div id="scrolledPerc"></div>
+  </div>
+</div>
+```
