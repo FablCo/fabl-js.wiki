@@ -838,12 +838,12 @@ function progress() {
           
             var per = Math.floor(aspect*100/scWidth);
             
-            console.log("per = " + per);
-            console.log("aspect = " + aspect);
-            console.log("scWidth = " + scWidth);
-            console.log("scHeight = " + scHeight);
-            console.log("scrolled = " + scrolled);
-            console.log("h = " + h);
+            // console.log("per = " + per);
+            // console.log("aspect = " + aspect);
+            // console.log("scWidth = " + scWidth);
+            // console.log("scHeight = " + scHeight);
+            // console.log("scrolled = " + scrolled);
+            // console.log("h = " + h);
             
             if (per <= 3) {
                 document.getElementById("scrolledPerc").style.width = 0 + "px";
