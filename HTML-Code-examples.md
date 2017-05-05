@@ -766,7 +766,7 @@ Please, pay attention on first `input` with `name="oid"` attribute. This field w
 ***
 
 ## Story Progress Bar
-Code snippet below will provide a simple indicator which will tell how much of story have been viewed.
+Code snippets below will provide a simple indicator which will tell how much of story have been viewed. Make sure to place this snippets to the end of your story.
 
 ### Style Block:
 ``` html
