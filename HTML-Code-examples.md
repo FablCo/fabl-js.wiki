@@ -3,8 +3,8 @@ Code is a content type, which gives you wide opportunity to amplify your story.
 > For using custom scripts in V1 you may be needed to utilize Fabl Javascript SDK, which can be found [here](https://github.com/FablCo/fabl-js#script-loader).
 
 Some adjustments are described as follows:
-* [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-animations-for-stories)
-* [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-adjustment#custom-styling)
+* [Custom Animations for Stories](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-animations-for-stories)
+* [Custom Styling](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styling)
 * [Custom Video Behavior Support via Fabl V1](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-video-behavior-support-via-fabl-v1)
 * [Custom Styled Auto-scroll Button "UP Arrow"](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-auto-scroll-button-up-arrow)
 * [Custom Styled Pop-up with Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-styled-pop-up-with-form)
