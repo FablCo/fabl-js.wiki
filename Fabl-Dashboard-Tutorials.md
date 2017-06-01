@@ -19,7 +19,19 @@ Good class names can be the next: myCompany_class, myCompany-class or myCompanyO
 
 At this point, you got an element in your story with its own CSS Class Name in Settings.
 
-The next step is - you need to insert In to the end of your story "Code" element.
+The next step is - you need to insert to the end of your story "Code" element.
 In this Code element you should paste code snippet addressed to your element with CSS Class Name.
+
+For instance, if you want to alter the color of the Button, you should get Style tab in Settings of the Button. Then here you should type "myCompany-button". And in Code element you should type:
+
+> **Note:** CSS Class Names is assigned to the whole element, which has its own build-in bootstrap classes (in case of Button it`s ".btn-primary"). Be aware.
+
+```html
+<style>
+  .myCompany-button .btn-primary {
+    background-color: #01297b !important;
+  }
+</style>
+```
 
 And... You got it! 
