@@ -6,4 +6,4 @@ See [Fabl Javascript SDK](https://github.com/FablCo/fabl-js/blob/master/README.m
 
 See [Content Management](https://github.com/FablCo/fabl-js/wiki/Content-Management) for information about story customization.
 
-See [Fabl Dashboard Tutorials](https://github.com/FablCo/fabl-js/wiki) for tips and tricks about using Dashboard.
+See [Fabl Dashboard Tutorials](https://github.com/FablCo/fabl-js/wiki/Fabl-Dashboard-Tutorials) for tips and tricks about using Dashboard.
