@@ -22,7 +22,7 @@ At this point, you got an element in your story with its own CSS Class Name in S
 The next step is - you need to insert to the end of your story "Code" element.
 In this Code element you should paste code snippet addressed to your element with CSS Class Name.
 
-For instance, if you want to alter the color of the Button, you should get Style tab in Settings of the Button. Then here you should type "myCompany-button". And in Code element you should type:
+For instance, if you want to alter the color of the Button, you should go to Style tab in Settings of the Button. Then here you should type "myCompany-button". And in Code element you should type:
 
 > **Note:** CSS Class Names is assigned to the whole element, which has its own build-in bootstrap classes (in case of Button it`s ".btn-primary"). Be aware.
 
