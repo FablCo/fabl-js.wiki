@@ -9,7 +9,7 @@ Here you will be able to find useful information on how to use Fabl Dashboard, h
 ***
 ## CSS Class Names of elements
 This feature is accessible in Style tab of settings of each element. So first of all you should navigate to Settings, then click "Style" and navigate to "CSS Class Names" field.
-![Style](https://www.screencast.com/t/3QVWMA0V4Pi)
+![Style](attachments/guide_images/settings.png)
 
 In this field you can type custom class name of the element, which in the future will be used when rendering element on the page. Rules for class names to be correct are: 
 - must start with a letter;
