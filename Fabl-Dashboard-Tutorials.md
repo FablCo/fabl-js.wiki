@@ -4,7 +4,7 @@ Here you will be able to find useful information on how to use Fabl Dashboard, h
 
 > Some examples of code scripts can be found [here](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples).
 
-* [CSS Class Names of elements](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-animations-for-stories)
+* [CSS Class Names of elements](https://github.com/FablCo/fabl-js/wiki/Fabl-Dashboard-Tutorials#css-class-names-of-elements)
 
 ***
 ## CSS Class Names of elements
