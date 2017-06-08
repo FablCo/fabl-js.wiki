@@ -12,7 +12,7 @@ Some adjustments are described as follows:
 * [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
 * [Story Progress Bar](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#story-progress-bar)
 
-* [Banner's height]()
+* [Banner's height](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-height-of-the-banner)
 
 ***
 ## Custom Animations for Stories
