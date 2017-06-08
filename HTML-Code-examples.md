@@ -11,8 +11,8 @@ Some adjustments are described as follows:
 * [Custom Banner with Video](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-banner-with-video)
 * [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
 * [Story Progress Bar](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#story-progress-bar)
-
 * [Banner's height](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-height-of-the-banner)
+* [Scalable title](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#scalable-title)
 
 ***
 ## Custom Animations for Stories
