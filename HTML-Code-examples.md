@@ -879,3 +879,28 @@ The vertical height of the banner can be adjusted with parameter in the code blo
 </style>
 ```
 80vh means that the banner will cover 80% of view-port height. You can change this parameter to any needed value. 
+
+
+## Scalable title 
+You can use vw, vh, vmin, vmax units for the font sizes. 
+Code block can be used to overwrite font parameters.
+
+Example below helps to make the title and subtitles scalable.
+```
+<style>
+  
+.story .section.banner .section-content .title {
+    font-family:  Proxima Nova Bold;
+    text-transform: none;
+    font-size: 6.5vw;
+}
+
+.story .section.banner .section-content .subtitle {
+    font-family: Proxima Nova Light;
+    font-size: 4.5vw;
+    text-transform: none;
+}
+
+</style>
+```
+
