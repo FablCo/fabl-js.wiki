@@ -12,6 +12,8 @@ Some adjustments are described as follows:
 * [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
 * [Story Progress Bar](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#story-progress-bar)
 
+* [Banner's height]()
+
 ***
 ## Custom Animations for Stories
 For instance, a story containing animated content block you may find here: http://www.fabl.co/animated-examples/.
@@ -865,3 +867,15 @@ progress();
   </div>
 </div>
 ```
+
+
+## Custom height of the banner 
+The vertical height of the banner can be adjusted with parameter in the code block. The following code is used:
+```
+<style>
+.story .section.banner {
+    height: 80vh;
+}
+</style>
+```
+80vh means that the banner will cover 80% of view-port height. You can change this parameter to any needed value. 
