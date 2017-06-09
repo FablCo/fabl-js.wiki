@@ -11,8 +11,9 @@ Some adjustments are described as follows:
 * [Custom Banner with Video](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-banner-with-video)
 * [SalesForce Form](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#salesforce-form)
 * [Story Progress Bar](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#story-progress-bar)
-* [Banner's height](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-height-of-the-banner)
-* [Scalable title](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#scalable-title)
+* [Banner's Height](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-height-of-the-banner)
+* [Scalable Title](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#scalable-title)
+* [Custom Links for Header](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-links-for-header)
 
 ***
 ## Custom Animations for Stories
@@ -904,3 +905,17 @@ Example below helps to make the title and subtitles scalable.
 </style>
 ```
 
+## Custom Links for Header
+
+Please, note, that this code snippet use jQuery syntax. Each link will have it's own `id` name, which you can use for assigning styles to your links. `text` attribute will be rendered as link on the page.
+
+``` javascript
+<script>
+ // Give your link a unique id name
+if (window.Fabl) {
+  var ul = $("div.navbar-collapse > ul.nav.navbar-nav");
+  var url = "https://www.example.com/about";
+  var text = "ABOUT";
+  ul.append('<li id="about-link"><a href="' + url + '">' + text + '</a></li>');
+}
+</script>
