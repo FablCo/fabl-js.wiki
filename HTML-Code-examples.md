@@ -23,12 +23,8 @@ For instance, a story containing animated content block you may find here: http:
 > _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for any or all of the following Animation blocks together, which allow additional libraries and third party scripts to run.
 
 ```html
-<script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
-<script src="http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"></script>
 <script type="text/javascript">
-    console.log("loadScripts", loadScripts);
     loadScripts([
-        "http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js",
         "http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"
     ], function() {
         $('.animated-image').each(function(i, element) {
@@ -160,14 +156,8 @@ For instance, a story containing animated content block you may find here: http:
         <img id="anim1" src="https://rev.cbsi.com/Ads/29975529/36736/20170123/Hyperconverged-Infrastructure-Infographic_FR_1.jpg" />
     </div>
 </div>
-<script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
-<script src="http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"></script>
-
 <script type="text/javascript">
-    console.log("loadScripts", loadScripts);
-
     loadScripts([
-        "http://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js",
         "http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"
     ], function() {
 
