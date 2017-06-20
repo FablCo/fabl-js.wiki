@@ -342,34 +342,29 @@ This element, since been added to the story, allows to auto scroll from the bott
 </div>
 
 <script type="text/javascript">
-(function() {
-  var jqUrl = "https://code.jquery.com/jquery-1.12.4.min.js";
-
-  loadScripts(jqUrl, function(){
-     $(window).scroll(function() {
-      if ($(this).scrollTop()) {
-        $("#toTop").fadeIn();
-      } else {
-        $("#toTop").fadeOut();
-      }
-      if ($(window).scrollTop() + $(window).height() < $(document).height() - $("#footer").height()) {
-        $('#toTop').css("position", "fixed"); //resetting it
-        $('#toTop').css("bottom", "10"); //resetting it
-      }
-      if ($(window).scrollTop() + $(window).height() > $(document).height() - $("#footer").height()) {
-        $('#toTop').css("position", "relative"); // make it related
-        $('#toTop').css("bottom", "60px"); // 60 px, height of #toTop
-      }
-    });
-
-    $("#toTop").click(function() {
-      $("html, body").animate({
-        scrollTop: 0
-      }, 500);
-    });
-
+jQuery(function ($) {
+  $(window).scroll(function () {
+    if ($(this).scrollTop()) {
+      $("#toTop").fadeIn();
+    } else {
+      $("#toTop").fadeOut();
+    }
+    if ($(window).scrollTop() + $(window).height() < $(document).height() - $("#footer").height()) {
+      $('#toTop').css("position", "fixed"); //resetting it
+      $('#toTop').css("bottom", "10"); //resetting it
+    }
+    if ($(window).scrollTop() + $(window).height() > $(document).height() - $("#footer").height()) {
+      $('#toTop').css("position", "relative"); // make it related
+      $('#toTop').css("bottom", "60px"); // 60 px, height of #toTop
+    }
   });
-})();
+
+  $("#toTop").click(function () {
+    $("html, body").animate({
+      scrollTop: 0
+    }, 500);
+  });
+});
 </script>
 ```
 
@@ -610,59 +605,56 @@ Below you will find a HTML snippet, which will provide a Hubspot form for you. Y
 <div id="basic-waypoint"></div>
 
 <script type="text/javascript">
-(function() {
+jQuery(function ($) {
 
-    var jqUrl = "https://code.jquery.com/jquery-1.12.4.min.js";
-    var jqCookiesUrl = "https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js";
-    var bsUrl = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js";
-    var wpUrl = "https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js";
-    var formUrl = "https://js.hsforms.net/forms/v2.js";
-    var isAlreadyShowForm = false;
+  var jqCookiesUrl = "https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js";
+  var bsUrl = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js";
+  var wpUrl = "https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js";
+  var formUrl = "https://js.hsforms.net/forms/v2.js";
+  var isAlreadyShowForm = false;
 
-    loadScripts(jqUrl, function(){
-        loadScripts([bsUrl, jqCookiesUrl, wpUrl, formUrl], function() {
-            console.log("Load Scripts!");
-        
-            var $container = $("#exampleModalContainer");
-            var htmlModal = $container.html();
-            $container.empty();
-            $('#exampleModal').remove(); // handle preview
-            $(document.body).append(htmlModal);
-            var $modal = $('#exampleModal');
-            $modal.on('show.bs.modal', function (event) {
-                console.log("Init form")
-                hbspt.forms.create({
-                    portalId: '2263349',
-                    formId: '8a125a36-60aa-404c-8a41-3066071b7e84',
-                    target: '#hsForm',
-                    cssClass: 'hs-form',
-                    css: '',
-                    onFormReady: function(f) {
-                      console.log("trigger onFormReady:", f);
-                      isAlreadyShowForm = true;
-                    }, onFormSubmit: function(f){
-                      console.log("trigger onFormSubmit:", f);
-                      $.cookie("formSubmitted", "true", { expires: 7, path: '/' });
-                      $modal.modal('hide');
-                    }
-                });
-            });
-            
-            var waypoint = new Waypoint({
-              element: document.getElementById('basic-waypoint'),
-              handler: function() {
-                console.log("Pass Waypoint!");        
-                var isAlreadySubmitForm = !!$.cookie("formSubmitted");
-                if(!(isAlreadyShowForm || isAlreadySubmitForm)) {
-                    $modal.modal({ show: true, keyboard: false, backdrop: false });
-                }
+  loadScripts([bsUrl, jqCookiesUrl, wpUrl, formUrl], function () {
+    console.log("Load Scripts!");
 
-              }
-            })
-
-        });
+    var $container = $("#exampleModalContainer");
+    var htmlModal = $container.html();
+    $container.empty();
+    $('#exampleModal').remove(); // handle preview
+    $(document.body).append(htmlModal);
+    var $modal = $('#exampleModal');
+    $modal.on('show.bs.modal', function (event) {
+      console.log("Init form")
+      hbspt.forms.create({
+        portalId: '2263349',
+        formId: '8a125a36-60aa-404c-8a41-3066071b7e84',
+        target: '#hsForm',
+        cssClass: 'hs-form',
+        css: '',
+        onFormReady: function (f) {
+          console.log("trigger onFormReady:", f);
+          isAlreadyShowForm = true;
+        }, onFormSubmit: function (f) {
+          console.log("trigger onFormSubmit:", f);
+          $.cookie("formSubmitted", "true", { expires: 7, path: '/' });
+          $modal.modal('hide');
+        }
+      });
     });
-})();
+
+    var waypoint = new Waypoint({
+      element: document.getElementById('basic-waypoint'),
+      handler: function () {
+        console.log("Pass Waypoint!");
+        var isAlreadySubmitForm = !!$.cookie("formSubmitted");
+        if (!(isAlreadyShowForm || isAlreadySubmitForm)) {
+          $modal.modal({ show: true, keyboard: false, backdrop: false });
+        }
+
+      }
+    })
+
+  });
+});
 </script>
 ```
 
