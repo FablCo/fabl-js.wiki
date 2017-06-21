@@ -901,7 +901,7 @@ if (window.Fabl) {
   ul.append('<li id="about-link"><a href="' + url + '">' + text + '</a></li>');
 }
 </script>
-
+```
 
 
 ## Remove links to article from footer
