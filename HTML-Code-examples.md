@@ -14,6 +14,7 @@ Some adjustments are described as follows:
 * [Banner's Height](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-height-of-the-banner)
 * [Scalable Title](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#scalable-title)
 * [Custom Links for Header](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#custom-links-for-header)
+* [Remove sections from the footer](https://github.com/FablCo/fabl-js/wiki/HTML-Code-examples#remove-sections-from-the-footer-in-any-story)
 
 ***
 ## Custom Animations for Stories
