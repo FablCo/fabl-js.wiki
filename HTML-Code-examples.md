@@ -901,3 +901,31 @@ if (window.Fabl) {
   ul.append('<li id="about-link"><a href="' + url + '">' + text + '</a></li>');
 }
 </script>
+
+
+
+## Remove links to article from footer
+To remove "More like this" and "Next" section from the footer please add the code element with the folowing style:
+
+```
+<style>
+  
+  .fabl-footer .fabl-container:not(:first-child) {
+    display:none;
+  }
+  
+  .fabl-footer .fabl-container .row {
+    display:-webkit-box;
+    display:-ms-flexbox;
+    display:flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+  
+  .fabl-footer .fabl-container .row > div:not(:last-child) {
+    display:none;
+  }
+  
+</style>
+```
