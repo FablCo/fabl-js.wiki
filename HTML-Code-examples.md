@@ -904,7 +904,7 @@ if (window.Fabl) {
 ```
 
 
-## Remove links to article from footer
+## Remove sections from the footer in any story
 To remove "More like this" and "Next" section from the footer please add the code element with the folowing style:
 
 ```
