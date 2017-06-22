@@ -18,99 +18,10 @@ Some adjustments are described as follows:
 
 ***
 ## Custom Animations for Stories
-For instance, a story containing animated content block you may find here: http://www.fabl.co/animated-examples/.
+For instance, a story containing animated content block you may find here: https://stories.fabl.co/transitions.
 
-### Script snippet:
-> _**Note:**_ This snippet you need to paste once in a story. It is a preparation block for any or all of the following Animation blocks together, which allow additional libraries and third party scripts to run.
 
-```html
-<script type="text/javascript">
-    loadScripts([
-        "http://revcbsi-a.akamaized.net/2016/Q3/22384/scrollMonitor.js"
-    ], function() {
-        $('.animated-image').each(function(i, element) {
-            var watcher = scrollMonitor.create(element, -400);
-            watcher.enterViewport(function() {
-                $(element).addClass('animated-visible');
-            });
-            watcher.exitViewport(function() {
-                $(element).removeClass('animated-visible');
-            });
-        })
-    });
-</script>
-```
-### Animation Block #1:
-```html
-<p>Image slides from left side</p>
-<center>
-    <img class="animated-image animation-slide-left" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
-</center>
-
-<style>
-    .animation-slide-left {
-        height: 400px;
-    }
-    
-    .animation-slide-left {
-        margin-left: -1000px;
-        opacity: 0;
-        transition: margin-left 1s ease, opacity 1s ease;
-    }
-    
-    .animation-slide-left.animated-visible {
-        margin-left: 0;
-        opacity: 1;
-    }
-</style>
-```
-### Animation Block #2:
-```html
-<p>Image fades in</p>
-<center>
-    <img class="animated-image animation-fade-in" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
-</center>
-
-<style>
-    .animation-fade-in {
-        height: 400px;
-    }
-    
-    .animation-fade-in {
-        opacity: 0;
-        transition: opacity 1s ease;
-    }
-    
-    .animation-fade-in.animated-visible {
-        opacity: 1;
-    }
-</style>
-```
-### Animation Block #3:
-```html
-<p>Image bounces in</p>
-<center>
-    <img class="animated-image animation-bounce" src="http://d3ab9omd0xmpv4.cloudfront.net/attachments/media/6764/processed/182_Fossil-and-view-KNP-web-PZizka-2014-07-30.medium.jpg?1485336641252">
-</center>
-
-<style>
-    .animation-bounce {
-        height: 400px;
-    }
-    
-    .animation-bounce {
-        opacity: 0.2;
-        transform: scale(0.5, 0.5);
-        transition: transform 0.4s cubic-bezier(.91, .8, .54, 1.39), opacity 0.4s ease;
-    }
-    
-    .animation-bounce.animated-visible {
-        opacity: 1;
-        transform: scale(1, 1);
-    }
-</style>
-```
-### Animation Block #4:
+### Animation Example 2:
 ```html
 <style>
     * {
