@@ -33,7 +33,7 @@ Currently FABL support and maintain huge range of image formats. The process of 
 
 Exceptions are:
 * PNG - it is processed without converting;
-* SVG, GIF - this formats need to be included in the Code element as _`src`_ attribute of `<img>` tag
+* SVG - this formats need to be included in the Code element as _`src`_ attribute of `<img>` tag
 
 _**Note:** If extension you need is not supported, please, do not hesitate to contact FABL developers team._
 
