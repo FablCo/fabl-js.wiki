@@ -21,7 +21,7 @@ Acceptable formats for Video are:
 - MPG;
 - FLV;
 - WMV;
-- 3GP;
+- 3GP(currently is unavailable);
 - MKV;
 - MOV;
 - WebM.
